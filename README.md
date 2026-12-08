@@ -1,8 +1,23 @@
 # Shree Gayatri Jyotish — Full-Stack Web Platform & Digital Smart Card
 
+**Live Website:** [https://shree-gayatri-jyotish.vercel.app](https://shree-gayatri-jyotish.vercel.app)  
+**Digital Smart Card (`/card`):** [https://shree-gayatri-jyotish.vercel.app/card](https://shree-gayatri-jyotish.vercel.app/card)
+
 A custom-engineered, bilingual (**Gujarati & English**) multi-page web platform, **NFC/QR Digital Smart Card**, dynamic **Work & Ritual Showcase**, and **Mobile-First Admin Dashboard** built for **Shree Gayatri Jyotish Karyalay** (Delvada, Gir Somnath, Gujarat).
 
 Designed with a mobile-first, high-trust regional UX tailored for fast loading on mobile networks, seamless WhatsApp consultation conversion, and effortless self-management by non-technical staff.
+
+---
+
+## Preview
+
+| Home Hero & Astrologers | Auto-Rotating Ritual Banners |
+| :---: | :---: |
+| ![Home Hero](screenshots/home-hero.png) | ![Ritual Banners](screenshots/home-banners.png) |
+
+| NFC / QR Digital Smart Card (`/card`) | Mobile-First Admin Dashboard (`/admin`) |
+| :---: | :---: |
+| ![Digital Smart Card](screenshots/digital-smart-card.png) | ![Admin Dashboard](screenshots/admin-dashboard.jpg) |
 
 ---
 
