@@ -1,0 +1,16 @@
+{
+  "name": "શ્રી ગાયત્રી જ્યોતિષ — Shree Gayatri Jyotish",
+  "short_name": "Gayatri Jyotish",
+  "description": "જ્યોતિષ, વાસ્તુ અને શાસ્ત્રોક્ત કર્મકાંડ પરામર્શ કેન્દ્ર — દેલવાડા, ઉના",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#6B0F0F",
+  "icons": [
+    {
+      "src": "/assets/logo-panchmukhi.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}
