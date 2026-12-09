@@ -103,13 +103,17 @@ export function usePostsData(includeUnpublished = false) {
       const postsRef = collection(db, 'posts');
       const q = includeUnpublished
         ? query(postsRef, orderBy('date', 'desc'))
-        : query(postsRef, where('isPublished', '==', true), orderBy('date', 'desc'));
+        : query(postsRef, where('isPublished', '==', true));
       const snap = await getDocs(q);
       const list = snap.docs.map((d) => ({
         id: d.id,
         ...(d.data() as Omit<BlogPost, 'id'>),
       }));
-      setPosts(list);
+      setPosts(
+        includeUnpublished
+          ? list
+          : list.sort((a, b) => b.date.localeCompare(a.date))
+      );
     } catch (err) {
       console.warn('Failed loading posts:', err);
     } finally {
