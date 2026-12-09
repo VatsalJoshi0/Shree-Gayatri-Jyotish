@@ -4,6 +4,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  onSnapshot,
   orderBy,
   query,
   where,
@@ -92,6 +93,37 @@ export function usePostsData(includeUnpublished = false) {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState<boolean>(Boolean(db));
 
+  useEffect(() => {
+    if (!db) {
+      setLoading(false);
+      return;
+    }
+
+    const postsRef = collection(db, 'posts');
+    const postsQuery = includeUnpublished
+      ? query(postsRef, orderBy('date', 'desc'))
+      : query(postsRef, where('isPublished', '==', true), orderBy('date', 'desc'));
+
+    const unsubscribe = onSnapshot(
+      postsQuery,
+      (snap) => {
+        setPosts(
+          snap.docs.map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<BlogPost, 'id'>),
+          }))
+        );
+        setLoading(false);
+      },
+      (err) => {
+        console.warn('Failed loading posts:', err);
+        setLoading(false);
+      }
+    );
+
+    return unsubscribe;
+  }, [includeUnpublished]);
+
   const reload = useCallback(async () => {
     if (!db) {
       setPosts([]);
@@ -101,10 +133,10 @@ export function usePostsData(includeUnpublished = false) {
     try {
       setLoading(true);
       const postsRef = collection(db, 'posts');
-      const q = includeUnpublished
+      const postsQuery = includeUnpublished
         ? query(postsRef, orderBy('date', 'desc'))
         : query(postsRef, where('isPublished', '==', true), orderBy('date', 'desc'));
-      const snap = await getDocs(q);
+      const snap = await getDocs(postsQuery);
       const list = snap.docs.map((d) => ({
         id: d.id,
         ...(d.data() as Omit<BlogPost, 'id'>),
