@@ -16,6 +16,7 @@ import type { PostCategory } from '../types/models';
 import { getOptimizedImageUrl } from '../utils/cloudinaryUpload';
 import { getShareWhatsAppUrl } from '../utils/whatsapp';
 import { LazyImage } from '../components/common/LazyImage';
+import { PostImageCarousel } from '../components/common/PostImageCarousel';
 import { VideoEmbed } from '../components/common/VideoEmbed';
 
 const FILTER_OPTIONS: Array<{ key: 'all' | PostCategory; label: { gu: string; en: string } }> = [
@@ -93,7 +94,7 @@ export function BlogListPage() {
               lang === 'gu'
                 ? post.descriptionGu
                 : post.descriptionEn || post.descriptionGu;
-            const cover = post.images?.[0]?.url;
+            const images = post.images || [];
             const shareUrl = `${window.location.origin}/blog/${post.id}`;
 
             return (
@@ -101,15 +102,23 @@ export function BlogListPage() {
                 key={post.id}
                 className="overflow-hidden rounded-2xl border border-gold/40 bg-white shadow-sm hover:shadow-sacred transition-shadow flex flex-col"
               >
-                <Link to={`/blog/${post.id}`} className="block aspect-[16/10] bg-ivory-muted">
-                  {cover ? (
-                    <LazyImage src={cover} alt={title} width={600} />
-                  ) : (
+                {images.length > 0 ? (
+                  <div className="p-2 pb-0">
+                    <PostImageCarousel
+                      images={images}
+                      altBase={title}
+                      aspectClass="aspect-[16/10]"
+                      imageWidth={600}
+                      onImageClick={(url) => setLightboxUrl(url)}
+                    />
+                  </div>
+                ) : (
+                  <Link to={`/blog/${post.id}`} className="block aspect-[16/10] bg-ivory-muted">
                     <div className="w-full h-full flex items-center justify-center text-maroon/40">
                       <BookOpen className="h-12 w-12" />
                     </div>
-                  )}
-                </Link>
+                  </Link>
+                )}
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>

@@ -6,8 +6,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSinglePost } from '../hooks/useFirestoreData';
 import { getOptimizedImageUrl } from '../utils/cloudinaryUpload';
 import { getServiceWhatsAppUrl, getShareWhatsAppUrl } from '../utils/whatsapp';
-import { LazyImage } from '../components/common/LazyImage';
 import { VideoEmbed } from '../components/common/VideoEmbed';
+import { PostImageCarousel } from '../components/common/PostImageCarousel';
 
 export function BlogDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -77,24 +77,15 @@ export function BlogDetailPage() {
           </h1>
         </div>
 
-        {/* Photo Gallery */}
+        {/* Instagram-style Horizontal Scroll Photo Gallery */}
         {post.images && post.images.length > 0 && (
-          <div
-            className={`grid gap-3 ${
-              post.images.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'
-            }`}
-          >
-            {post.images.map((img, idx) => (
-              <button
-                key={img.publicId || idx}
-                type="button"
-                onClick={() => setLightboxUrl(img.url)}
-                className="overflow-hidden rounded-2xl border border-gold/30 aspect-[16/10] bg-ivory-muted"
-              >
-                <LazyImage src={img.url} alt={`${title} ${idx + 1}`} width={900} />
-              </button>
-            ))}
-          </div>
+          <PostImageCarousel
+            images={post.images}
+            altBase={title}
+            aspectClass="aspect-[16/10]"
+            imageWidth={900}
+            onImageClick={(url) => setLightboxUrl(url)}
+          />
         )}
 
         {/* Optional Video Embed */}
